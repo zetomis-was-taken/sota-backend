@@ -22,7 +22,6 @@ import { uuidSchema } from '../src/lib/validation';
 import { detectMimeType } from '../src/services/media';
 import souvenirFixturesData from './fixtures/souvenirs.json';
 import { SEED_MUSEUMS } from './seed-museums';
-Middleware RBAC
 export interface SouvenirFixtureItem {
   sku: string;
   name: string;
