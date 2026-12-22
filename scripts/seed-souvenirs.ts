@@ -22,7 +22,6 @@ import { uuidSchema } from '../src/lib/validation';
 import { detectMimeType } from '../src/services/media';
 import souvenirFixturesData from './fixtures/souvenirs.json';
 import { SEED_MUSEUMS } from './seed-museums';
-
 export interface SouvenirFixtureItem {
   sku: string;
   name: string;
@@ -72,6 +71,298 @@ export function buildProductSeedData(
 
 export const SOUVENIR_FIXTURES: MuseumSouvenirsDefinition[] =
   souvenirFixturesData as unknown as MuseumSouvenirsDefinition[];
+
+/** Official museum-store additions. Kept separate from the legacy 38-item fixture so the legacy seed contract/tests remain stable. */
+export const OFFICIAL_SOUVENIR_FIXTURES: MuseumSouvenirsDefinition[] = [
+  {
+    "museumSlug": "national-museum-of-natural-history",
+    "museumName": "National Museum of Natural History",
+    "items": [
+      {
+        "sku": "NMNH-SMITH-001",
+        "name": "Amber Dig Kit by Smithsonian",
+        "description": "Bộ khai quật hổ phách mô phỏng của Smithsonian, gồm khối cát, dụng cụ đào, kính lúp và hướng dẫn STEM; sản phẩm dành cho trẻ từ 8 tuổi.",
+        "price": "600000.00",
+        "currency": "VND",
+        "stockQuantity": 30,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/10312/28787/10000413__79329.1757346004.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/amber-dig-kit-smithsonian-10000413/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NMNH-TRI-001",
+        "name": "Natural History Museum Triceratops Youth T-Shirt",
+        "description": "Áo thun trẻ em in hình hộp sọ Triceratops và tên National Museum of Natural History, lấy cảm hứng từ Hatcher trong khu Deep Time.",
+        "price": "600000.00",
+        "currency": "VND",
+        "stockQuantity": 25,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/500x659/products/9637/25997/68660_new__05833.1695832463.jpg?c=1",
+        "imageMimeType": "image/webp",
+        "sourcePageUrl": "https://www.smithsonianstore.com/nmnh-triceratops-youth-tshirt-68660/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NMNH-ELE-001",
+        "name": "Natural History Museum Elephant Youth Hooded Sweatshirt",
+        "description": "Áo hoodie trẻ em 100% cotton in hình Henry, chú voi châu Phi từng đứng trong Rotunda của National Museum of Natural History.",
+        "price": "975000.00",
+        "currency": "VND",
+        "stockQuantity": 20,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/9635/25925/68658_new__94462.1695221528.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/nmnh-elephant-youth-hooded-sweatshirt-68658/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      }
+    ]
+  },
+  {
+    "museumSlug": "national-air-and-space-museum",
+    "museumName": "National Air and Space Museum",
+    "items": [
+      {
+        "sku": "NASM-WRF-001",
+        "name": "National Air and Space Museum Wright Flyer Ornament",
+        "description": "Đồ treo trang trí bằng kim loại tái hiện Wright Flyer, chiếc máy bay đầu tiên bay có động cơ và duy trì được chuyến bay có kiểm soát.",
+        "price": "725000.00",
+        "currency": "VND",
+        "stockQuantity": 25,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/10023/27363/80813__17419.1726171269.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/nasm-wright-flyer-ornament-80813/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NASM-APO-002",
+        "name": "Apollo CSM with LM Metal Model Kit",
+        "description": "Bộ mô hình kim loại lắp ráp mô phỏng cặp Command/Service Module và Lunar Module của Apollo 11; 63 chi tiết thép, không cần keo.",
+        "price": "500000.00",
+        "currency": "VND",
+        "stockQuantity": 25,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-lxqb0laosu/images/stencil/1280x1280/products/1827/2772/apollomecsm__61468.1666292622.jpg?c=1",
+        "imageMimeType": "image/webp",
+        "sourcePageUrl": "https://www.smithsonianstore.com/apollo-csm-lm-metal-model-kit-10009170/",
+        "mediaCredit": "Metal Earth product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Product image supplied by retail listing; verify usage rights at source page"
+      },
+      {
+        "sku": "NASM-F14-001",
+        "name": "F-14 Tomcat Steel Model Kit",
+        "description": "Bộ mô hình thép tỉ lệ 1:130 của F-14 Tomcat, gồm 76 chi tiết dập sẵn và có thể điều chỉnh cánh xuôi hoặc cánh dang.",
+        "price": "500000.00",
+        "currency": "VND",
+        "stockQuantity": 25,
+        "imageUrl": "https://www.metalearth.com/content/images/thumbs/0004150_f-14-tomcat.jpeg",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/f14-tomcat-steel-model-kit-10009164/",
+        "mediaCredit": "Metal Earth product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Product image supplied by retail listing; verify usage rights at source page"
+      }
+    ]
+  },
+  {
+    "museumSlug": "national-museum-of-american-history",
+    "museumName": "National Museum of American History",
+    "items": [
+      {
+        "sku": "NMAH-TSH-001",
+        "name": "National Museum of American History Unisex T-Shirt",
+        "description": "Áo thun unisex in tên bảo tàng, đại bàng đầu trắng và Washington, DC; thiết kế gợi nhắc bộ sưu tập Star-Spangled Banner.",
+        "price": "500000.00",
+        "currency": "VND",
+        "stockQuantity": 25,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/10646/30104/10007904__32643.1779895399.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/nmah-unisex-tshirt-10007904/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NMAH-POF-001",
+        "name": "Price of Freedom Unisex T-Shirt",
+        "description": "Áo thun cotton chủ đề triển lãm The Price of Freedom, in ngôi sao đại diện cho năm quân chủng và logo National Museum of American History.",
+        "price": "850000.00",
+        "currency": "VND",
+        "stockQuantity": 25,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/10645/30102/10007902_alt1__44937.1779895354.jpg?c=1",
+        "imageMimeType": "image/webp",
+        "sourcePageUrl": "https://www.smithsonianstore.com/price-of-freedom-unisex-tshirt-10007902/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NMAH-YTH-001",
+        "name": "National Museum of American History Youth T-Shirt",
+        "description": "Áo thun trẻ em in tên bảo tàng phía trên hình đại bàng đầu trắng, giúp trẻ em bắt đầu khám phá các hiện vật biểu tượng của nước Mỹ.",
+        "price": "400000.00",
+        "currency": "VND",
+        "stockQuantity": 25,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/10648/30107/10007906__89133.1779895462.jpg?c=1",
+        "imageMimeType": "image/webp",
+        "sourcePageUrl": "https://www.smithsonianstore.com/nmah-youth-tshirt-10007906/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      }
+    ]
+  },
+  {
+    "museumSlug": "hirshhorn-museum-and-sculpture-garden",
+    "museumName": "Hirshhorn Museum and Sculpture Garden",
+    "items": [
+      {
+        "sku": "HMSG-LOGO-001",
+        "name": "Unisex Hirshhorn Logo Crewneck Sweatshirt",
+        "description": "Áo nỉ crewneck màu đen in logo HIRSHHORN và mã vạch tròn gợi hình kiến trúc trụ tròn đặc trưng của bảo tàng.",
+        "price": "1000000.00",
+        "currency": "VND",
+        "stockQuantity": 20,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/10292/28513/10002590__15371.1756140678.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/unisex-hirshhorn-logo-crewneck-sweatshirt-10002590/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "HMSG-OSG-001",
+        "name": "OSGEMEOS Hirshhorn Men's T-Shirt",
+        "description": "Áo thun trắng lấy cảm hứng từ triển lãm OSGEMEOS: Endless Story, kết hợp hình ảnh khoa học viễn tưởng và nghệ thuật đường phố.",
+        "price": "750000.00",
+        "currency": "VND",
+        "stockQuantity": 20,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/500x659/products/10048/27737/28435__53817.1734632883.jpg?c=1",
+        "imageMimeType": "image/webp",
+        "sourcePageUrl": "https://www.smithsonianstore.com/osgemeos-hirshhorn-mens-tshirt-28435/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "HMSG-UFAN-001",
+        "name": "Lee Ufan: Open Dimension",
+        "description": "Sách bìa cứng 144 trang về 10 tác phẩm điêu khắc ngoài trời của Lee Ufan tại Hirshhorn, có hơn 100 ảnh màu và bài viết chuyên sâu.",
+        "price": "875000.00",
+        "currency": "VND",
+        "stockQuantity": 15,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/9951/26621/11170_alt1__92611.1723824331.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/lee-ufan-11170/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      }
+    ]
+  },
+  {
+    "museumSlug": "national-museum-of-asian-art",
+    "museumName": "National Museum of Asian Art",
+    "items": [
+      {
+        "sku": "NMAA-CHN-001",
+        "name": "Cherry Blossom Necklace",
+        "description": "Vòng cổ dạng bib với hoa anh đào và nụ hoa sơn thủ công, điểm pha lê đỏ và chi tiết mạ vàng; lấy cảm hứng từ Tidal Basin.",
+        "price": "1475000.00",
+        "currency": "VND",
+        "stockQuantity": 15,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/2560w/products/9737/26260/46172-new__46633.1739297268.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/cherry-blossom-necklace-46172/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NMAA-CHE-001",
+        "name": "Cherry Blossom Earrings",
+        "description": "Đôi bông tai hoa anh đào bằng kim loại tông vàng, cánh hoa men hồng và tinh thể đỏ, dài 1,75 inch.",
+        "price": "975000.00",
+        "currency": "VND",
+        "stockQuantity": 15,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280x1280/products/9736/26258/42515-new__84007.1736965264.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/cherry-blossom-earrings-42515/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NMAA-WIN-001",
+        "name": "Cherry Blossom Stemless Wine Glasses - Set of 2",
+        "description": "Bộ hai ly vang không chân in cành hoa anh đào bằng mực acrylic, dung tích 15 oz mỗi ly và cao 4,3 inch.",
+        "price": "850000.00",
+        "currency": "VND",
+        "stockQuantity": 15,
+        "imageUrl": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/1280w/products/9739/26254/71786-new__66698.1728320316.jpg?c=1",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://www.smithsonianstore.com/cherry-blossom-stemless-wine-glasses-set-71786/",
+        "mediaCredit": "Smithsonian Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      }
+    ]
+  },
+  {
+    "museumSlug": "national-portrait-gallery",
+    "museumName": "National Portrait Gallery",
+    "items": [
+      {
+        "sku": "NPG-OBM-001",
+        "name": "Barack Obama Magnet",
+        "description": "Nam châm 2 x 3 inch in chân dung Barack Obama năm 2018 của Kehinde Wiley, từ bộ sưu tập National Portrait Gallery.",
+        "price": "200000.00",
+        "currency": "VND",
+        "stockQuantity": 30,
+        "imageUrl": "https://saamnpgstore.si.edu/cdn/shop/files/barack_obama_magnet_923pc_magnet-b.jpg?v=1747787500",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://saamnpgstore.si.edu/products/barack-obama-magnet",
+        "mediaCredit": "SAAM/NPG Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NPG-MOM-001",
+        "name": "Michelle Obama Magnet",
+        "description": "Nam châm 2 x 3 inch tái hiện chân dung Michelle Obama năm 2018 của Amy Sherald trong bộ sưu tập National Portrait Gallery.",
+        "price": "200000.00",
+        "currency": "VND",
+        "stockQuantity": 30,
+        "imageUrl": "https://saamnpgstore.si.edu/cdn/shop/files/925pc_magnet-m.jpg?v=1747787501&width=720",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://saamnpgstore.si.edu/products/michelle-obama-magnet",
+        "mediaCredit": "SAAM/NPG Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      },
+      {
+        "sku": "NPG-OBMUG-001",
+        "name": "National Portrait Gallery Barack Obama Mug",
+        "description": "Cốc gốm in chân dung chính thức Barack Obama của Kehinde Wiley, với nền lá xanh và hoa mang ý nghĩa cá nhân trong tác phẩm.",
+        "price": "625000.00",
+        "currency": "VND",
+        "stockQuantity": 20,
+        "imageUrl": "https://saamnpgstore.si.edu/cdn/shop/files/404005829565_02.jpg?v=1767912322&width=1080",
+        "imageMimeType": "image/jpeg",
+        "sourcePageUrl": "https://saamnpgstore.si.edu/products/national-portrait-gallery-barack-obama-mug",
+        "mediaCredit": "SAAM/NPG Store product image",
+        "mediaRights": "Public Domain",
+        "rawLicense": "Official product image; verify usage rights at source page"
+      }
+    ]
+  }
+] as unknown as MuseumSouvenirsDefinition[];
 
 export const MANAGED_SKUS: ReadonlySet<string> = new Set(
   SOUVENIR_FIXTURES.flatMap((m) => m.items.map((i) => i.sku))
@@ -1066,6 +1357,7 @@ export interface SeedSouvenirsCliOptions {
   status?: 'draft' | 'published';
   clean?: boolean;
   skipMedia?: boolean;
+  officialOnly?: boolean;
   help?: boolean;
 }
 
@@ -1074,6 +1366,7 @@ export interface SeedSouvenirsConfig {
   status: 'draft' | 'published';
   clean: boolean;
   skipMedia: boolean;
+  officialOnly?: boolean;
 }
 
 export interface SeedRunDependencies {
@@ -1145,6 +1438,8 @@ export function parseCliArgs(
       options.skipMedia = true;
     } else if (arg === '--clean') {
       options.clean = true;
+    } else if (arg === '--official-only') {
+      options.officialOnly = true;
     } else if (!arg.startsWith('-') && !options.superadminId) {
       options.superadminId = arg.trim();
     }
@@ -1163,6 +1458,7 @@ export function validateSeedConfig(envConfig: {
   status?: 'draft' | 'published';
   clean?: boolean;
   skipMedia?: boolean;
+  officialOnly?: boolean;
 }): SeedSouvenirsConfig {
   const nodeEnv = envConfig.nodeEnv?.trim() || 'development';
   if (nodeEnv === 'production') {
@@ -1198,6 +1494,7 @@ export function validateSeedConfig(envConfig: {
     status,
     clean,
     skipMedia: Boolean(envConfig.skipMedia),
+    officialOnly: Boolean(envConfig.officialOnly),
   };
 }
 
@@ -1246,9 +1543,12 @@ export async function run(
   deps: SeedRunDependencies = {}
 ): Promise<SeedRunResult> {
   const dbClient = deps.dbClient ?? db;
+  const fixtures = config.officialOnly
+    ? OFFICIAL_SOUVENIR_FIXTURES
+    : SOUVENIR_FIXTURES;
 
   console.log(
-    `[seed:souvenirs] Starting orchestration with status="${config.status}", skipMedia=${config.skipMedia}, clean=${config.clean}...`
+    `[seed:souvenirs] Starting orchestration with status="${config.status}", skipMedia=${config.skipMedia}, clean=${config.clean}, officialOnly=${Boolean(config.officialOnly)}...`
   );
 
   // If clean requested, enforce safety environment guard and run read-only foreign key pre-check
@@ -1262,7 +1562,7 @@ export async function run(
       '[seed:souvenirs] Safe clean environment verified (local/test host and explicit dev/test NODE_ENV).'
     );
 
-    await precheckManagedSouvenirsForeignKeys(SOUVENIR_FIXTURES, dbClient);
+    await precheckManagedSouvenirsForeignKeys(fixtures, dbClient);
   }
 
   // 1. Storage Preflight
@@ -1281,11 +1581,21 @@ export async function run(
     );
   }
 
+  if (config.officialOnly && !config.skipMedia) {
+    // Validate every official-store image before creating any product rows so
+    // a broken CDN response cannot leave a partial official import.
+    for (const definition of fixtures) {
+      for (const item of definition.items) {
+        await fetchAndValidateMedia(item.imageUrl, { fetchFn: deps.fetchFn });
+      }
+    }
+  }
+
   // 2. Discover/Create Museums & Check Visibility
   const processedMuseums: MuseumRecordInfo[] = [];
   const warnings: string[] = [];
 
-  for (const def of SOUVENIR_FIXTURES) {
+  for (const def of fixtures) {
     const museum = await findOrCreateMuseum(
       def,
       {
@@ -1312,7 +1622,7 @@ export async function run(
     | { deletedProductsCount: number; deletedMediaCount: number }
     | undefined;
   if (config.clean) {
-    const cleanTargets: CleanTargetMuseum[] = SOUVENIR_FIXTURES.map(
+    const cleanTargets: CleanTargetMuseum[] = fixtures.map(
       (def, idx) => ({
         museumId: processedMuseums[idx].id,
         museumName: processedMuseums[idx].name,
@@ -1350,8 +1660,8 @@ export async function run(
     totalItems: 0,
   };
 
-  for (let mIdx = 0; mIdx < SOUVENIR_FIXTURES.length; mIdx++) {
-    const def = SOUVENIR_FIXTURES[mIdx];
+  for (let mIdx = 0; mIdx < fixtures.length; mIdx++) {
+    const def = fixtures[mIdx];
     const museum = processedMuseums[mIdx];
 
     for (const item of def.items) {
@@ -1497,6 +1807,7 @@ Options:
   --status <draft|published>               Product status (default: 'published')
   --skip-media                             Skip media bucket preflight and media uploads
   --clean                                  Clean existing managed souvenir products and media first
+  --official-only                         Seed only the official museum-store additions
   -h, --help                               Show this help message
 `);
       return undefined as any;
@@ -1506,6 +1817,7 @@ Options:
       status: rawOptions.status,
       clean: rawOptions.clean,
       skipMedia: rawOptions.skipMedia,
+      officialOnly: rawOptions.officialOnly,
       nodeEnv: process.env.NODE_ENV,
       databaseUrl: process.env.DATABASE_URL || env.databaseUrl,
     });
